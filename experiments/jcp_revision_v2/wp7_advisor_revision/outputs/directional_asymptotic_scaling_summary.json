@@ -1,0 +1,495 @@
+{
+  "cross_validation_vs_frozen_python": {
+    "rhs_rel_err": 3.2087870593228273e-13,
+    "dotE_at_x_rel_err": 4.570439831797385e-15,
+    "dotE_at_y_rel_err": 5.095938317792207e-15,
+    "dotE_at_x_cf_vs_py": 4.7462259791742075e-15,
+    "dotE_at_y_cf_vs_py": 4.7039430625774215e-15
+  },
+  "dt_fixed": 4.184100418410042e-05,
+  "mesh": {
+    "nx": 128,
+    "ny": 32,
+    "xlim": [
+      0.0,
+      1.0
+    ],
+    "ylim": [
+      0.0,
+      1.0
+    ]
+  },
+  "fits": {
+    "coupled_k4_T002": {
+      "family": "coupled_smooth",
+      "k_mode": 4,
+      "q_at": 0.396,
+      "T": 0.02,
+      "steps": 478,
+      "eps0_floor_E_at_x": 0.0,
+      "eps0_floor_E_at_y": 0.0,
+      "window_5dec_1e-7_1e-2": {
+        "x_fit": {
+          "slope": 1.9999831241419028,
+          "intercept_log10": -3.4051800602106783,
+          "r2": 0.999999999905667,
+          "min_local_slope": 1.9998097167114384,
+          "max_local_slope": 1.999999979613569,
+          "n_points": 11,
+          "decades": 5.0
+        },
+        "y_fit": {
+          "slope": 3.9999997996878194,
+          "intercept_log10": -3.5397107042413136,
+          "r2": 0.9999999999998105,
+          "min_local_slope": 3.999992164638091,
+          "max_local_slope": 4.00002360390547,
+          "n_points": 11,
+          "decades": 5.0
+        },
+        "y_cf_fit": {
+          "slope": 3.9999997996878265,
+          "intercept_log10": -3.539710704241228,
+          "r2": 0.9999999999998105,
+          "min_local_slope": 3.999992164638095,
+          "max_local_slope": 4.00002360390547,
+          "n_points": 11,
+          "decades": 5.0
+        },
+        "ratio_fit": {
+          "slope": 2.000016675545916,
+          "intercept_log10": -0.1345306440306358,
+          "r2": 0.9999999998931139,
+          "min_local_slope": 2.0000000025329734,
+          "max_local_slope": 2.0002138871940316,
+          "n_points": 11,
+          "decades": 5.0
+        }
+      },
+      "window_4dec_1e-6_1e-2": {
+        "x_fit": {
+          "slope": 1.999975847026908,
+          "intercept_log10": -3.4052049114658307,
+          "r2": 0.9999999998563133,
+          "min_local_slope": 1.9998097167114384,
+          "max_local_slope": 1.9999999415085787,
+          "n_points": 9,
+          "decades": 4.0
+        },
+        "y_fit": {
+          "slope": 3.999999830444155,
+          "intercept_log10": -3.5397106003705745,
+          "r2": 0.9999999999996526,
+          "min_local_slope": 3.999992164638091,
+          "max_local_slope": 4.00002360390547,
+          "n_points": 9,
+          "decades": 4.0
+        }
+      },
+      "x_fit": {
+        "slope": 1.9999831241419028,
+        "intercept_log10": -3.4051800602106783,
+        "r2": 0.999999999905667,
+        "min_local_slope": 1.9998097167114384,
+        "max_local_slope": 1.999999979613569,
+        "n_points": 11,
+        "decades": 5.0
+      },
+      "y_fit": {
+        "slope": 3.9999997996878194,
+        "intercept_log10": -3.5397107042413136,
+        "r2": 0.9999999999998105,
+        "min_local_slope": 3.999992164638091,
+        "max_local_slope": 4.00002360390547,
+        "n_points": 11,
+        "decades": 5.0
+      },
+      "ratio_fit": {
+        "slope": 2.000016675545916,
+        "intercept_log10": -0.1345306440306358,
+        "r2": 0.9999999998931139,
+        "min_local_slope": 2.0000000025329734,
+        "max_local_slope": 2.0002138871940316,
+        "n_points": 11,
+        "decades": 5.0
+      }
+    },
+    "coupled_k4_T008": {
+      "family": "coupled_smooth",
+      "k_mode": 4,
+      "q_at": 0.396,
+      "T": 0.08,
+      "steps": 1912,
+      "eps0_floor_E_at_x": 0.0,
+      "eps0_floor_E_at_y": 0.0,
+      "window_5dec_1e-7_1e-2": {
+        "x_fit": {
+          "slope": 1.9992979254744387,
+          "intercept_log10": -2.2984723021452034,
+          "r2": 0.9999998755781947,
+          "min_local_slope": 1.9958067308772414,
+          "max_local_slope": 1.9999995061859561,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_fit": {
+          "slope": 3.999863868525552,
+          "intercept_log10": -1.609766701518835,
+          "r2": 0.9999999988588164,
+          "min_local_slope": 3.9991981835864614,
+          "max_local_slope": 3.999999725757611,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_cf_fit": {
+          "slope": 3.999863868526481,
+          "intercept_log10": -1.6097667015157437,
+          "r2": 0.9999999988588164,
+          "min_local_slope": 3.9991981835864614,
+          "max_local_slope": 3.9999997257637254,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "ratio_fit": {
+          "slope": 2.000565943051114,
+          "intercept_log10": 0.6887056006263711,
+          "r2": 0.9999999187908002,
+          "min_local_slope": 2.000000219571657,
+          "max_local_slope": 2.00339145270922,
+          "n_points": 6,
+          "decades": 5.0
+        }
+      },
+      "window_4dec_1e-6_1e-2": {
+        "x_fit": {
+          "slope": 1.9990281027795942,
+          "intercept_log10": -2.299371711128014,
+          "r2": 0.9999998247135341,
+          "min_local_slope": 1.9958067308772414,
+          "max_local_slope": 1.9999960001902526,
+          "n_points": 5,
+          "decades": 4.0
+        },
+        "y_fit": {
+          "slope": 3.999811758197598,
+          "intercept_log10": -1.6099404026120123,
+          "r2": 0.9999999983989224,
+          "min_local_slope": 3.9991981835864614,
+          "max_local_slope": 3.999999141716632,
+          "n_points": 5,
+          "decades": 4.0
+        }
+      },
+      "x_fit": {
+        "slope": 1.9992979254744387,
+        "intercept_log10": -2.2984723021452034,
+        "r2": 0.9999998755781947,
+        "min_local_slope": 1.9958067308772414,
+        "max_local_slope": 1.9999995061859561,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "y_fit": {
+        "slope": 3.999863868525552,
+        "intercept_log10": -1.609766701518835,
+        "r2": 0.9999999988588164,
+        "min_local_slope": 3.9991981835864614,
+        "max_local_slope": 3.999999725757611,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "ratio_fit": {
+        "slope": 2.000565943051114,
+        "intercept_log10": 0.6887056006263711,
+        "r2": 0.9999999187908002,
+        "min_local_slope": 2.000000219571657,
+        "max_local_slope": 2.00339145270922,
+        "n_points": 6,
+        "decades": 5.0
+      }
+    },
+    "pure_v_k4_T002": {
+      "family": "pure_v",
+      "k_mode": 4,
+      "q_at": 0.396,
+      "T": 0.02,
+      "steps": 478,
+      "eps0_floor_E_at_x": 0.0,
+      "eps0_floor_E_at_y": 0.0,
+      "window_5dec_1e-7_1e-2": {
+        "x_fit": {
+          "slope": 1.9999984096713586,
+          "intercept_log10": -3.998373216090194,
+          "r2": 0.9999999999993342,
+          "min_local_slope": 1.9999902571831623,
+          "max_local_slope": 1.9999999927767593,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_fit": {
+          "slope": 4.000020015955489,
+          "intercept_log10": -4.376825602627944,
+          "r2": 0.9999999999751851,
+          "min_local_slope": 4.000000011734414,
+          "max_local_slope": 4.000118295216401,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_cf_fit": {
+          "slope": 4.000020015960161,
+          "intercept_log10": -4.37682560261297,
+          "r2": 0.9999999999751851,
+          "min_local_slope": 4.00000001175453,
+          "max_local_slope": 4.000118295216405,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "ratio_fit": {
+          "slope": 2.0000216062841294,
+          "intercept_log10": -0.3784523865377498,
+          "r2": 0.9999999998838204,
+          "min_local_slope": 2.000000019053209,
+          "max_local_slope": 2.00012803803324,
+          "n_points": 6,
+          "decades": 5.0
+        }
+      },
+      "window_4dec_1e-6_1e-2": {
+        "x_fit": {
+          "slope": 1.9999977958245045,
+          "intercept_log10": -3.998375262246373,
+          "r2": 0.9999999999990546,
+          "min_local_slope": 1.9999902571831623,
+          "max_local_slope": 1.9999999927767593,
+          "n_points": 5,
+          "decades": 4.0
+        },
+        "y_fit": {
+          "slope": 4.0000276885452495,
+          "intercept_log10": -4.376800027328737,
+          "r2": 0.9999999999651589,
+          "min_local_slope": 4.000000132923418,
+          "max_local_slope": 4.000118295216401,
+          "n_points": 5,
+          "decades": 4.0
+        }
+      },
+      "x_fit": {
+        "slope": 1.9999984096713586,
+        "intercept_log10": -3.998373216090194,
+        "r2": 0.9999999999993342,
+        "min_local_slope": 1.9999902571831623,
+        "max_local_slope": 1.9999999927767593,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "y_fit": {
+        "slope": 4.000020015955489,
+        "intercept_log10": -4.376825602627944,
+        "r2": 0.9999999999751851,
+        "min_local_slope": 4.000000011734414,
+        "max_local_slope": 4.000118295216401,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "ratio_fit": {
+        "slope": 2.0000216062841294,
+        "intercept_log10": -0.3784523865377498,
+        "r2": 0.9999999998838204,
+        "min_local_slope": 2.000000019053209,
+        "max_local_slope": 2.00012803803324,
+        "n_points": 6,
+        "decades": 5.0
+      }
+    },
+    "coupled_k8_T002": {
+      "family": "coupled_smooth",
+      "k_mode": 8,
+      "q_at": 0.396,
+      "T": 0.02,
+      "steps": 478,
+      "eps0_floor_E_at_x": 0.0,
+      "eps0_floor_E_at_y": 0.0,
+      "window_5dec_1e-7_1e-2": {
+        "x_fit": {
+          "slope": 1.999969906351355,
+          "intercept_log10": -3.5844472429590266,
+          "r2": 0.9999999997508093,
+          "min_local_slope": 1.9998109502060126,
+          "max_local_slope": 1.9999999948316898,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_fit": {
+          "slope": 4.000021281842672,
+          "intercept_log10": -2.62486954373184,
+          "r2": 0.9999999999733634,
+          "min_local_slope": 4.000000023913039,
+          "max_local_slope": 4.000121938952004,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_cf_fit": {
+          "slope": 4.000021281824491,
+          "intercept_log10": -2.6248695437927108,
+          "r2": 0.9999999999733634,
+          "min_local_slope": 4.000000023777172,
+          "max_local_slope": 4.000121938952001,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "ratio_fit": {
+          "slope": 2.000051375491318,
+          "intercept_log10": 0.9595776992271884,
+          "r2": 0.9999999993188623,
+          "min_local_slope": 2.000000029081349,
+          "max_local_slope": 2.0003109887459907,
+          "n_points": 6,
+          "decades": 5.0
+        }
+      },
+      "window_4dec_1e-6_1e-2": {
+        "x_fit": {
+          "slope": 1.9999581940848918,
+          "intercept_log10": -3.5844862838472364,
+          "r2": 0.9999999996439347,
+          "min_local_slope": 1.9998109502060126,
+          "max_local_slope": 1.999999886813999,
+          "n_points": 5,
+          "decades": 4.0
+        },
+        "y_fit": {
+          "slope": 4.0000293794461115,
+          "intercept_log10": -2.6248425517203744,
+          "r2": 0.9999999999629485,
+          "min_local_slope": 4.000000153934483,
+          "max_local_slope": 4.000121938952004,
+          "n_points": 5,
+          "decades": 4.0
+        }
+      },
+      "x_fit": {
+        "slope": 1.999969906351355,
+        "intercept_log10": -3.5844472429590266,
+        "r2": 0.9999999997508093,
+        "min_local_slope": 1.9998109502060126,
+        "max_local_slope": 1.9999999948316898,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "y_fit": {
+        "slope": 4.000021281842672,
+        "intercept_log10": -2.62486954373184,
+        "r2": 0.9999999999733634,
+        "min_local_slope": 4.000000023913039,
+        "max_local_slope": 4.000121938952004,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "ratio_fit": {
+        "slope": 2.000051375491318,
+        "intercept_log10": 0.9595776992271884,
+        "r2": 0.9999999993188623,
+        "min_local_slope": 2.000000029081349,
+        "max_local_slope": 2.0003109887459907,
+        "n_points": 6,
+        "decades": 5.0
+      }
+    },
+    "coupled_k4_3x_T002": {
+      "family": "coupled_smooth",
+      "k_mode": 4,
+      "q_at": 1.188,
+      "T": 0.02,
+      "steps": 478,
+      "eps0_floor_E_at_x": 0.0,
+      "eps0_floor_E_at_y": 0.0,
+      "window_5dec_1e-7_1e-2": {
+        "x_fit": {
+          "slope": 1.9999790505174357,
+          "intercept_log10": -2.958661657459017,
+          "r2": 0.9999999998900051,
+          "min_local_slope": 1.9998753529764448,
+          "max_local_slope": 1.9999999865029867,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_fit": {
+          "slope": 4.000000196358282,
+          "intercept_log10": -3.0621841293064556,
+          "r2": 0.9999999999999237,
+          "min_local_slope": 3.9999971262689407,
+          "max_local_slope": 4.000006615719705,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "y_cf_fit": {
+          "slope": 4.000000196357824,
+          "intercept_log10": -3.06218412930813,
+          "r2": 0.9999999999999237,
+          "min_local_slope": 3.9999971262689407,
+          "max_local_slope": 4.000006615719702,
+          "n_points": 6,
+          "decades": 5.0
+        },
+        "ratio_fit": {
+          "slope": 2.0000211458408437,
+          "intercept_log10": -0.10352247184744567,
+          "r2": 0.9999999998794927,
+          "min_local_slope": 2.000000003088541,
+          "max_local_slope": 2.0001312627432597,
+          "n_points": 6,
+          "decades": 5.0
+        }
+      },
+      "window_4dec_1e-6_1e-2": {
+        "x_fit": {
+          "slope": 1.9999710062623832,
+          "intercept_log10": -2.958688471642523,
+          "r2": 0.999999999845256,
+          "min_local_slope": 1.9998753529764448,
+          "max_local_slope": 1.9999998781805761,
+          "n_points": 5,
+          "decades": 4.0
+        },
+        "y_fit": {
+          "slope": 4.00000035771086,
+          "intercept_log10": -3.062183591464529,
+          "r2": 0.9999999999998704,
+          "min_local_slope": 3.9999971262689407,
+          "max_local_slope": 4.000006615719705,
+          "n_points": 5,
+          "decades": 4.0
+        }
+      },
+      "x_fit": {
+        "slope": 1.9999790505174357,
+        "intercept_log10": -2.958661657459017,
+        "r2": 0.9999999998900051,
+        "min_local_slope": 1.9998753529764448,
+        "max_local_slope": 1.9999999865029867,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "y_fit": {
+        "slope": 4.000000196358282,
+        "intercept_log10": -3.0621841293064556,
+        "r2": 0.9999999999999237,
+        "min_local_slope": 3.9999971262689407,
+        "max_local_slope": 4.000006615719705,
+        "n_points": 6,
+        "decades": 5.0
+      },
+      "ratio_fit": {
+        "slope": 2.0000211458408437,
+        "intercept_log10": -0.10352247184744567,
+        "r2": 0.9999999998794927,
+        "min_local_slope": 2.000000003088541,
+        "max_local_slope": 2.0001312627432597,
+        "n_points": 6,
+        "decades": 5.0
+      }
+    }
+  },
+  "wall_s": 159.3655988999817
+}

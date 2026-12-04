@@ -1,0 +1,4 @@
+# Initial stability-only ablation: original acoustic coefficient plus a tangential channel.
+name: at_only
+q_aa: 13.2
+q_at: 1.32

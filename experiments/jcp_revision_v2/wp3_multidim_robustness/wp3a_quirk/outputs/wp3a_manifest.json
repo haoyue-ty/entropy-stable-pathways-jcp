@@ -1,0 +1,13 @@
+{
+  "benchmark": "Quirk (1994) authentic odd-even centerline-perturbed Mach-6 shock duct",
+  "fast_kernel_verification": {
+    "flux_rel_err": 1.563836540276661e-13,
+    "pi_bg_rel_err": 2.617238168425076e-13,
+    "pi_aa_rel_err": 2.6025394123991264e-13,
+    "pi_at_rel_err": 3.1816520001566574e-13,
+    "m4b_flux_rel_err": 1.5620735990224306e-13,
+    "m4b_pi_tan_rel_err": 3.245101487288997e-14
+  },
+  "total_runs": 34,
+  "total_wall_s": 1664.9652088000003
+}

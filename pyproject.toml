@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entropy-stable-pathways-jcp"
+version = "1.0.0"
+description = "Reproducibility code and benchmark data for Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "numba>=0.59",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["solver*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "solver/tests"]
+addopts = "-ra"

@@ -1,0 +1,16 @@
+{
+  "dtau": 0.0024134917554750335,
+  "fixture": "D1 nx=200 Mach 3 CFL0=0.05 saturated plateau endpoint",
+  "historical_initial_cfl": 0.05,
+  "mach": 3.0,
+  "npz_sha256": "E2DD9213061B21B117F16EB08CA4C667AC38CE5FBB76BA0FA8106A5A604280D0",
+  "plateau_accepted_step_index": 4999,
+  "plateau_attempt_index": 5023,
+  "plateau_cfl": 2.297818909984964,
+  "plateau_lambda_max": 4.7603620455142135,
+  "nx": 200,
+  "production_ptc_audits_sha256": "33EDB8D7F154DC69DB454A926AABFCFFFF879203EBC1CB7DC8FA6046F4E3DD1A",
+  "r_abs": 3.1524500108103394e-07,
+  "source_diagnostics_sha256": "28C4CCB8330AF7622ADAB4E83D93A5F5AA4B53A823C851C18A06687C964C8F11",
+  "terminal_code": "steady_step_limit"
+}

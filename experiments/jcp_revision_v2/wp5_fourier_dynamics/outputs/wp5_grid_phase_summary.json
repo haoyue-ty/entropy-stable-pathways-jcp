@@ -1,0 +1,27 @@
+{
+  "method_sha256": "98776078f19fa4b31826e88e8851222f217210c3c2ae341d68aeb60aad3a27e0",
+  "elapsed_s": 1533.6637329,
+  "bases": {
+    "nx64": {
+      "residual": 1.147985712537577e-14,
+      "x_p50": 0.4997262309787154,
+      "xi_subcell": 0.9824787826377843
+    },
+    "nx256": {
+      "residual": 5.8003488633477575e-15,
+      "x_p50": 0.49993185782711763,
+      "xi_subcell": 0.9825556037421137
+    }
+  },
+  "distinct_subcell_phases_found": 1,
+  "subcell_phases": [
+    {
+      "tag": "phase_0_xi0.983",
+      "init_shift_dx": 0.0,
+      "x_p50": 0.4998637150979515,
+      "xi_subcell": 0.9825555325377948,
+      "residual": 5.437827059388523e-15,
+      "shock_cell_index": 64
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "scheme": "HLLEMCC",
+    "face_ns": 170.2909486638596,
+    "rhs_128_ms": 1.4222700032405555,
+    "step_128_ms": 4.49904000852257,
+    "step_256_ms": 18.816599971614778,
+    "max_zero_rej_cfl": 0.9,
+    "mcs6_steps": 99,
+    "mcs6_wall_s": 0.4839042000239715,
+    "step_ratio_vs_hllemcc": 1.0,
+    "wall_ratio_vs_hllemcc": 1.0
+  },
+  {
+    "scheme": "HLLC",
+    "face_ns": 66.11470331106035,
+    "rhs_128_ms": 0.5521900020539761,
+    "step_128_ms": 2.0458600018173456,
+    "step_256_ms": 8.125299975896874,
+    "max_zero_rej_cfl": 0.9,
+    "mcs6_steps": 99,
+    "mcs6_wall_s": 0.1920247001107782,
+    "step_ratio_vs_hllemcc": 0.4547325647119953,
+    "wall_ratio_vs_hllemcc": 0.39682379301784476
+  },
+  {
+    "scheme": "HLLC-TAV",
+    "face_ns": 89.12356303856704,
+    "rhs_128_ms": 0.744359998498112,
+    "step_128_ms": 2.583360020071268,
+    "step_256_ms": 9.99580001613746,
+    "max_zero_rej_cfl": 0.9,
+    "mcs6_steps": 99,
+    "mcs6_wall_s": 0.2329100000206381,
+    "step_ratio_vs_hllemcc": 0.5742024999061104,
+    "wall_ratio_vs_hllemcc": 0.48131427668761767
+  },
+  {
+    "scheme": "SLAU2",
+    "face_ns": 92.3096268215677,
+    "rhs_128_ms": 0.7709700032137334,
+    "step_128_ms": 2.357840002514422,
+    "step_256_ms": 9.846500004641712,
+    "max_zero_rej_cfl": 0.9,
+    "mcs6_steps": 100,
+    "mcs6_wall_s": 0.24462160002440214,
+    "step_ratio_vs_hllemcc": 0.5240762469433358,
+    "wall_ratio_vs_hllemcc": 0.505516587812803
+  },
+  {
+    "scheme": "AUSM+-up",
+    "face_ns": 119.31274056575579,
+    "rhs_128_ms": 0.9965000092051923,
+    "step_128_ms": 3.148839995265007,
+    "step_256_ms": 13.080966697695354,
+    "max_zero_rej_cfl": 0.9,
+    "mcs6_steps": 100,
+    "mcs6_wall_s": 0.32753110001794994,
+    "step_ratio_vs_hllemcc": 0.6998915300375486,
+    "wall_ratio_vs_hllemcc": 0.6768511205352729
+  },
+  {
+    "scheme": "ES-Ac",
+    "face_ns": 183.2207853185955,
+    "rhs_128_ms": 1.5302599989809096,
+    "step_128_ms": 4.753480013459921,
+    "step_256_ms": 18.019599995265406,
+    "max_zero_rej_cfl": 0.25,
+    "mcs6_steps": 354,
+    "mcs6_wall_s": 1.8682606000220403,
+    "step_ratio_vs_hllemcc": 1.0565542881271033,
+    "wall_ratio_vs_hllemcc": 3.860806746313611
+  },
+  {
+    "scheme": "ES-Ac(qaa2)",
+    "face_ns": 184.6815132597547,
+    "rhs_128_ms": 1.5424599987454712,
+    "step_128_ms": 4.726559994742274,
+    "step_256_ms": 17.069799980769556,
+    "max_zero_rej_cfl": 0.45,
+    "mcs6_steps": 197,
+    "mcs6_wall_s": 1.0277229000348598,
+    "step_ratio_vs_hllemcc": 1.0505707852761281,
+    "wall_ratio_vs_hllemcc": 2.123814796366613
+  },
+  {
+    "scheme": "TeCNO-2",
+    "face_ns": 268.7308429722528,
+    "rhs_128_ms": 2.2444400005042553,
+    "step_128_ms": 7.473560003563762,
+    "step_256_ms": 38.56593331632515,
+    "max_zero_rej_cfl": 0.35,
+    "mcs6_steps": 258,
+    "mcs6_wall_s": 2.3432846000650898,
+    "step_ratio_vs_hllemcc": 1.6611454864607855,
+    "wall_ratio_vs_hllemcc": 4.842455593377799
+  },
+  {
+    "scheme": "TeCNO-2-SG",
+    "face_ns": 286.9899422367428,
+    "rhs_128_ms": 2.396939997561276,
+    "step_128_ms": 8.111819997429848,
+    "step_256_ms": 37.34160001234462,
+    "max_zero_rej_cfl": 0.25,
+    "mcs6_steps": 354,
+    "mcs6_wall_s": 3.226215200033039,
+    "step_ratio_vs_hllemcc": 1.8030113050925436,
+    "wall_ratio_vs_hllemcc": 6.667053519835578
+  }
+]

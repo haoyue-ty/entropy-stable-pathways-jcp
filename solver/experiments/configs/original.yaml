@@ -1,0 +1,4 @@
+# SOS-v4 jump protection: acoustic output only.
+name: original
+q_aa: 13.2
+q_at: 0.0

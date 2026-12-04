@@ -1,0 +1,6 @@
+numpy>=1.26,<3.0
+scipy>=1.11
+matplotlib>=3.8
+numba>=0.59
+pyyaml>=6.0
+pytest>=8.0

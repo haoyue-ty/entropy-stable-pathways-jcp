@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark data in your research, please cite the accompanying manuscript."
+title: "Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations: Operator Construction, Non-Normal Dynamics, and Strong-Shock Validation"
+type: software
+authors:
+  - alias: "haoyue-ty"
+repository-code: "https://github.com/haoyue-ty/entropy-stable-pathways-jcp"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-05"
+keywords:
+  - entropy-stable finite volume schemes
+  - compressible Euler equations
+  - cross-mode dissipation pathways
+  - simultaneous congruence diagonalization
+  - TeCNO-2
+  - carbuncle instability
+  - relaxation Runge-Kutta

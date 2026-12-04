@@ -1,0 +1,4 @@
+# Initial sharpness-only ablation: 0.6 times the SOS-v4 acoustic coefficient.
+name: reduced_qaa
+q_aa: 7.92
+q_at: 0.0

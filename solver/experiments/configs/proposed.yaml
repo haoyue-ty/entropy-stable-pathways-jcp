@@ -1,0 +1,4 @@
+# Initial complete ablation: reduced acoustic dissipation plus the same tangential channel.
+name: proposed
+q_aa: 7.92
+q_at: 1.32

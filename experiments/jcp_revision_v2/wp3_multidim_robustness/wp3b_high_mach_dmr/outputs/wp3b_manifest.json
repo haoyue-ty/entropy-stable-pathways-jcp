@@ -1,0 +1,16 @@
+{
+  "benchmark": "WP3B High-Mach Shocks (M=10, 20) + Woodward-Colella Mach 10 DMR",
+  "numba_kernel_verification": {
+    "unified_flux": 5.143691043003728e-13,
+    "unified_pi_bg": 8.620134280484674e-13,
+    "unified_pi_aa": 8.573666429404456e-13,
+    "unified_pi_at": 1.1458980858267694e-12,
+    "m4b_flux": 5.141262650326128e-13,
+    "m4b_pi_tan": 3.572276924009228e-14,
+    "tecno2_flux": 1.1869224296588614e-16,
+    "tecno2_pi_at": 2.8451299995266787e-16,
+    "roe_hh_flux": 3.617232400544885e-16,
+    "hllemcc_flux": 2.755531229274944e-16
+  },
+  "total_wall_s": 910.1789548999986
+}
