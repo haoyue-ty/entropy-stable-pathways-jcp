@@ -66,28 +66,41 @@ def make_fig11() -> None:
     fig = plt.figure(figsize=(7.5, 5.75))
     gs = gridspec.GridSpec(2, 2, wspace=0.32, hspace=0.38)
 
+    # Palette harmonized with Main Fig. 6 (fig8_v6_hybrid.pdf):
+    # Steel blues (proposed / gate-J), cool grays (neutral refs), ochre/terracotta (warnings/failures)
+    F6_NAVY = "#1D3E5E"
+    F6_BLUE = "#3B6998"
+    F6_LBLUE = "#89A9C7"
+    F6_GRAY_LT = "#ADB6BF"
+    F6_GRAY_MD = "#6E7781"
+    F6_CHARCOAL = "#2B3440"
+    F6_AMBER = "#E69F00"
+    F6_TERRA = "#C85A32"
+    F6_RUST = "#9E3B22"
+
     # (a) Smooth-vortex tangential leakage vs ES-Ac (log horizontal bars)
     ax = fig.add_subplot(gs[0, 0])
     leak_items = [
-        ("ES-Ac (gate $J$)", float(p1a["ES-Ac"]["vortex_leak_vs_ESAc"]), C_BLUE),
-        ("TAV-Ac (gate $J$)", float(p1a["TAV-Ac"]["vortex_leak_vs_ESAc"]), C_TEAL),
-        ("HLLC-TAV2 (S2)", float(p1a["HLLC-TAV2"]["vortex_leak_vs_ESAc"]), C_SLATE),
-        ("TAV-Pr (lin. $|\\delta_p|$)", float(p1a["TAV-LinP"]["vortex_leak_vs_ESAc"]), C_VERM),
-        ("HLLC-TAV (orig. S2)", float(p1a["HLLC-TAV"]["vortex_leak_vs_ESAc"]), C_AMBER),
-        ("HLLC-TAV (orig. S3)", float(p1a["HLLC-TAV-S3"]["vortex_leak_vs_ESAc"]), C_RED),
+        ("ES-Ac (gate $J$)", float(p1a["ES-Ac"]["vortex_leak_vs_ESAc"]), F6_BLUE),
+        ("TAV-Ac (gate $J$)", float(p1a["TAV-Ac"]["vortex_leak_vs_ESAc"]), F6_LBLUE),
+        ("HLLC-TAV2 (S2)", float(p1a["HLLC-TAV2"]["vortex_leak_vs_ESAc"]), F6_GRAY_LT),
+        ("TAV-Pr (lin. $|\\delta_p|$)", float(p1a["TAV-LinP"]["vortex_leak_vs_ESAc"]), F6_AMBER),
+        ("HLLC-TAV (orig. S2)", float(p1a["HLLC-TAV"]["vortex_leak_vs_ESAc"]), F6_TERRA),
+        ("HLLC-TAV (orig. S3)", float(p1a["HLLC-TAV-S3"]["vortex_leak_vs_ESAc"]), F6_RUST),
     ]
     y_pos = np.arange(len(leak_items))
     vals = [x[1] for x in leak_items]
     cols = [x[2] for x in leak_items]
-    bars = ax.barh(y_pos, vals, color=cols, height=0.62, edgecolor="#1F2933", linewidth=0.55)
+    bars = ax.barh(y_pos, vals, color=cols, height=0.62, edgecolor=F6_CHARCOAL, linewidth=0.55)
     ax.set_xscale("log")
     ax.set_xlim(0.7, 320.0)
     ax.set_yticks(y_pos)
     ax.set_yticklabels([x[0] for x in leak_items], fontsize=7.2)
     ax.invert_yaxis()
-    ax.axvline(1.0, color=C_BLUE, ls="--", lw=0.8, alpha=0.6)
+    ax.axvline(1.0, color=F6_NAVY, ls="--", lw=0.85, alpha=0.75)
     for bar, v in zip(bars, vals):
-        ax.text(v * 1.15, bar.get_y() + bar.get_height() / 2.0, f"{v:.1f}x" if v >= 10 else f"{v:.2f}x",
+        lbl = f"{v:.1f}" if v >= 10 else f"{v:.2f}"
+        ax.text(v * 1.15, bar.get_y() + bar.get_height() / 2.0, rf"${lbl}\times$",
                 va="center", ha="left", fontsize=7.0, color="#18202A", fontweight="bold" if v in (1.0, vals[-2], vals[-1]) else "normal")
     ax.set_xlabel(r"Smooth-vortex tangential leakage $E_{\mathrm{tan}} / E_{\mathrm{tan}}(\mathrm{ES\text{-}Ac})$")
     ax.grid(True, axis="x")
@@ -97,24 +110,24 @@ def make_fig11() -> None:
     ax = fig.add_subplot(gs[0, 1])
     q800 = {r["scheme"]: float(r["delta_y_rho"]) for r in p1b_rows if r["grid"] == "800x20"}
     quirk_items = [
-        ("ES-Ac ($D_u$)", 1.020e-3, C_BLUE),
-        ("TAV-Ac", q800.get("TAV-Ac", 1.020e-3), C_TEAL),
-        ("HLLEMCC", 0.3119, C_AMBER),
-        ("HLLC-TAV (S3)", q800.get("HLLC-TAV-S3", 1.400), C_VERM),
-        ("SLAU2", q800.get("SLAU2", 1.413), C_PURP),
-        ("HLLC-TAV (S2)", q800.get("HLLC-TAV", 3.492), C_RED),
-        ("Matrix ES-Roe", 7.405, C_DARK),
+        ("ES-Ac ($D_u$)", 1.020e-3, F6_BLUE),
+        ("TAV-Ac", q800.get("TAV-Ac", 1.020e-3), F6_LBLUE),
+        ("HLLEMCC", 0.3119, F6_GRAY_LT),
+        ("HLLC-TAV (S3)", q800.get("HLLC-TAV-S3", 1.400), F6_AMBER),
+        ("SLAU2", q800.get("SLAU2", 1.413), F6_GRAY_MD),
+        ("HLLC-TAV (S2)", q800.get("HLLC-TAV", 3.492), F6_TERRA),
+        ("Matrix ES-Roe", 7.405, F6_RUST),
     ]
     yp2 = np.arange(len(quirk_items))
     v2 = [x[1] for x in quirk_items]
     c2 = [x[2] for x in quirk_items]
-    bars2 = ax.barh(yp2, v2, color=c2, height=0.62, edgecolor="#1F2933", linewidth=0.55)
+    bars2 = ax.barh(yp2, v2, color=c2, height=0.62, edgecolor=F6_CHARCOAL, linewidth=0.55)
     ax.set_xscale("log")
     ax.set_xlim(4e-4, 65.0)
     ax.set_yticks(yp2)
     ax.set_yticklabels([x[0] for x in quirk_items], fontsize=7.2)
     ax.invert_yaxis()
-    ax.axvline(1e-3, color=C_BLUE, ls=":", lw=0.9, label=r"Input $\delta_y = 10^{-3}$")
+    ax.axvline(1e-3, color=F6_NAVY, ls=":", lw=0.95, label=r"Input $\delta_y = 10^{-3}$")
     for bar, v in zip(bars2, v2):
         lbl = f"{v:.2e}" if v < 0.01 else f"{v:.2f}"
         ax.text(v * 1.18, bar.get_y() + bar.get_height() / 2.0, lbl, va="center", ha="left", fontsize=7.0)
@@ -127,12 +140,12 @@ def make_fig11() -> None:
     ax = fig.add_subplot(gs[1, 0])
     machs = [0.5, 3.0, 6.0]
     slip_schemes = [
-        ("HLLC / HLLC-TAV / SLAU2", "HLLC", C_GRAY, "--", "s"),
-        ("Matrix ES-Roe", "Matrix ES-Roe", C_PURP, "-.", "^"),
-        ("TeCNO-2-SG", "TeCNO-2-SG", C_BLUE, "-", "o"),
-        ("HLLEMCC", "HLLEMCC", C_AMBER, "-", "D"),
-        ("ES-Ac (1st-ord.)", "ES-Ac", C_TEAL, "-", "v"),
-        ("KEP-ES(Rus)", "KEP-ES(Rus)", C_RED, ":", "x"),
+        ("HLLC / HLLC-TAV / SLAU2", "HLLC", F6_GRAY_MD, "--", "s"),
+        ("Matrix ES-Roe", "Matrix ES-Roe", F6_CHARCOAL, "-.", "^"),
+        ("TeCNO-2-SG", "TeCNO-2-SG", F6_NAVY, "-", "o"),
+        ("HLLEMCC", "HLLEMCC", F6_AMBER, "-", "D"),
+        ("ES-Ac (1st-ord.)", "ES-Ac", F6_BLUE, "-", "v"),
+        ("KEP-ES(Rus)", "KEP-ES(Rus)", F6_TERRA, ":", "x"),
     ]
     p2a_map = {(float(r["mach"]), r["scheme"]): float(r["width_u_cells"]) for r in p2a_rows}
     for disp, key, col, ls, mk in slip_schemes:
@@ -163,14 +176,14 @@ def make_fig11() -> None:
         comp = np.vstack([rho_alt[: ny // 2, :], rho_t2[ny // 2 :, :]])
         im = ax.imshow(comp, origin="lower", extent=[0, 1, 0, 1], cmap="RdYlBu_r", vmin=0.95, vmax=2.05, aspect="auto")
         ax.axhline(0.5, color="white", ls="--", lw=1.1)
-        ax.text(0.03, 0.91, f"TeCNO-2-SG (top): enst={float(kh_256['TeCNO-2-SG']['enstrophy']):.1f}, $E_{{at}}/E_{{tot}}$=0.006%",
+        ax.text(0.03, 0.91, rf"TeCNO-2-SG (top): $\mathcal{{Z}}={float(kh_256['TeCNO-2-SG']['enstrophy']):.1f}$, $E_{{at}}/E_{{tot}}=0.006\%$",
                 fontsize=6.1, color="white", fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.2", fc="#1B4F72", ec="none", alpha=0.84))
+                bbox=dict(boxstyle="round,pad=0.2", fc=F6_NAVY, ec="none", alpha=0.84))
         alt_eat = float(kh_256[alt_name]["E_at_share_pct"])
-        alt_lbl = f"{alt_name} (bot): enst={float(kh_256[alt_name]['enstrophy']):.1f}, $E_{{at}}/E_{{tot}}$={alt_eat:.2f}%" if alt_eat > 0 else f"{alt_name} (bot): enst={float(kh_256[alt_name]['enstrophy']):.1f}"
+        alt_lbl = rf"{alt_name} (bot): $\mathcal{{Z}}={float(kh_256[alt_name]['enstrophy']):.1f}$, $E_{{at}}/E_{{tot}}={alt_eat:.2f}\%$" if alt_eat > 0 else rf"{alt_name} (bot): $\mathcal{{Z}}={float(kh_256[alt_name]['enstrophy']):.1f}$"
         ax.text(0.03, 0.05, alt_lbl,
                 fontsize=6.1, color="white", fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.2", fc="#7A281E", ec="none", alpha=0.84))
+                bbox=dict(boxstyle="round,pad=0.2", fc=F6_RUST, ec="none", alpha=0.84))
     else:
         im = ax.imshow(rho_t2, origin="lower", extent=[0, 1, 0, 1], cmap="RdYlBu_r", vmin=0.95, vmax=2.05, aspect="auto")
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
@@ -438,7 +451,7 @@ def make_fig13() -> None:
             bbox=dict(boxstyle="round,pad=0.22", fc="#18202A", ec="none", alpha=0.82))
     ax.set_xlabel("$x$")
     ax.set_ylabel("$y$")
-    set_panel_title(ax, "d", r"Mach-5.09 $90^\circ$ diffraction ($240^2$, $t_f=0.1561$)")
+    set_panel_title(ax, "d", r"Mach-5.09 90° diffraction ($240^2$, $t_f=0.1561$)")
 
     save_pub_figure(fig, FIG_DIR, "fig13_wp9_unstruct_3d_diffraction")
 

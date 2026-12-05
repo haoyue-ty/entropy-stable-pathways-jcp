@@ -66,13 +66,20 @@ python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_shuosher_and_s
 
 > **Runtime note:** The `960x240` second-order `TeCNO-2-SG(Du3x)` DMR run in Dimension 4 takes ~100 minutes on a single core (`9,177` steps to `t_f = 0.2`); its quantitative results are already committed in `experiments/jcp_revision_v2/wp9_jcp_strengthening/outputs/dim4_tecno2sg_diff_rrk_spec/part4a_tecno2sg_dmr.csv`.
 
-### Regenerate WP9 Publication Figures (Main Figs. 10, 11, 12)
+### Unified Single-Core Co-Timed 18-Scheme Benchmark & `TeCNO-2-SG` Vector $L_2$ Convergence
+
+```bash
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_unified_timings_jcp.py
+```
+
+### Regenerate WP9 & Unified JCP Publication Figures
 
 After generating `.npz` snapshots via Dimensions 1–4 above:
 
 ```bash
 python experiments/jcp_revision_v2/wp9_jcp_strengthening/plot_wp9_figures.py --fig all
-# Or individually: --fig 11, --fig 12, --fig 13
+python experiments/jcp_revision_v2/wp8_v6_review_revision/plot_fig9_v6_cylinder.py
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/plot_fig10_unified.py
 ```
 
 ---
@@ -115,6 +122,7 @@ All CSV/JSON files backing the manuscript tables and Supplementary Material Tabl
 - `wp9_jcp_strengthening/outputs/dim2_shear_kh/part2{a,b}_*.csv`
 - `wp9_jcp_strengthening/outputs/dim3_unstructured_3d/part3{a,b}_*.csv`
 - `wp9_jcp_strengthening/outputs/dim4_tecno2sg_diff_rrk_spec/part4{a,b,c,d}_*.csv`
+- `wp9_jcp_strengthening/outputs/unified_single_core_timings.{csv,json}`, `wp9_jcp_strengthening/outputs/part4a_tecno2sg_vortex_vector_l2.csv`
 - `wp8_v6_review_revision/outputs/*.csv`
 - `wp7_advisor_revision/outputs/*.csv`
 - `wp2_matched_total_budget/outputs/*.csv`, `wp3_multidim_robustness/*/outputs/*.csv`, `wp4_muscl_es_boundary/outputs/*.csv`, `wp5_fourier_dynamics/outputs/*.csv`

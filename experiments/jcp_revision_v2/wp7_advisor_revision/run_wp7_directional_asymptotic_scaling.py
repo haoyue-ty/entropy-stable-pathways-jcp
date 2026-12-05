@@ -514,7 +514,7 @@ def plot_asymptotic_scaling(all_rows: list[dict[str, object]], fits: dict[str, o
     def _sel(family: str, k_mode: int, q_at: float, T_approx: float) -> list[dict[str, object]]:
         sub = [
             r for r in all_rows
-            if r["family"] == family and r["k_mode"] == k_mode
+            if r["family"] == family and int(float(r["k_mode"])) == k_mode
             and abs(float(r["q_at"]) - q_at) < 1e-9
             and abs(float(r["T"]) - T_approx) < 1e-3
             and float(r["eps"]) > 0.0
@@ -558,8 +558,8 @@ def plot_asymptotic_scaling(all_rows: list[dict[str, object]], fits: dict[str, o
     ax.set_xlim(4e-10, 4e-1)
     ax.set_ylim(5e-42, 1e-2)
     ax.set_xlabel(r"Transverse perturbation amplitude $\varepsilon$")
-    ax.set_ylabel(r"Cumulative cross-mode entropy $E_{at}^{(\alpha)}(T)$")
-    ax.set_title(r"$\mathbf{(a)}$  Directional asymptotic scaling ($k=4,\ T=0.02$)", loc="left", pad=6)
+    ax.set_ylabel(r"Cumulative cross-mode entropy $E_{at}^{(\alpha)}(t_f)$")
+    ax.set_title(r"$\mathbf{(a)}$  Directional asymptotic scaling ($\ell=4,\ t_f=0.02$)", loc="left", pad=6)
     ax.grid(True, which="major", alpha=0.25, ls="--")
     ax.legend(frameon=False, loc="lower right", fontsize=6.5)
 
@@ -586,11 +586,11 @@ def plot_asymptotic_scaling(all_rows: list[dict[str, object]], fits: dict[str, o
     ey_k8 = np.array([float(r["E_at_y"]) for r in k8_t02])
     gm_k8, sl_k8 = _local_slopes(eps_k8, ey_k8)
 
-    ax.semilogx(gm_x, sl_x, "-o", color=C_BLUE, ms=4.2, label=r"$x$-face slope ($k=4$, coupled)")
-    ax.semilogx(gm_y, sl_y, "-s", color=C_VERM, ms=4.2, label=r"$y$-face slope ($k=4$, coupled)")
+    ax.semilogx(gm_x, sl_x, "-o", color=C_BLUE, ms=4.2, label=r"$x$-face slope ($\ell=4$, coupled)")
+    ax.semilogx(gm_y, sl_y, "-s", color=C_VERM, ms=4.2, label=r"$y$-face slope ($\ell=4$, coupled)")
     ax.semilogx(gm_ycf, sl_ycf, ":d", color=C_TEAL, ms=3.5, mfc="white", label=r"$y$-face slope (cancel-free)")
-    ax.semilogx(gm_pv, sl_pv, "--^", color=C_AMBER, ms=4.0, mfc="white", label=r"$y$-face slope ($k=4$, pure $\delta v$)")
-    ax.semilogx(gm_k8, sl_k8, "-.v", color=C_PURP, ms=4.0, mfc="white", label=r"$y$-face slope ($k=8$, coupled)")
+    ax.semilogx(gm_pv, sl_pv, "--^", color=C_AMBER, ms=4.0, mfc="white", label=r"$y$-face slope ($\ell=4$, pure $\delta v$)")
+    ax.semilogx(gm_k8, sl_k8, "-.v", color=C_PURP, ms=4.0, mfc="white", label=r"$y$-face slope ($\ell=8$, coupled)")
 
     ax.set_xlim(1e-9, 3e-1)
     ax.set_ylim(1.2, 4.65)
@@ -608,10 +608,10 @@ def plot_asymptotic_scaling(all_rows: list[dict[str, object]], fits: dict[str, o
     rat_pv = ey_pv / np.array([float(r["E_at_x"]) for r in purev_t02])
     rat_k8 = ey_k8 / np.array([float(r["E_at_x"]) for r in k8_t02])
 
-    ax.loglog(eps, rat_2, "-o", color=C_BLUE, ms=4.3, label=rf"$k=4,\ T=0.02$ ($p = {fits['coupled_k4_T002']['ratio_fit']['slope']:.4f}$)")
-    ax.loglog(eps_8, rat_8, "-s", color=C_VERM, ms=4.3, label=rf"$k=4,\ T=0.08$ ($p = {fits['coupled_k4_T008']['ratio_fit']['slope']:.4f}$)")
-    ax.loglog(eps_pv, rat_pv, "--^", color=C_AMBER, ms=4.0, mfc="white", label=rf"Pure $\delta v$, $T=0.02$ ($p = {fits['pure_v_k4_T002']['ratio_fit']['slope']:.4f}$)")
-    ax.loglog(eps_k8, rat_k8, "-.v", color=C_PURP, ms=4.0, mfc="white", label=rf"$k=8,\ T=0.02$ ($p = {fits['coupled_k8_T002']['ratio_fit']['slope']:.4f}$)")
+    ax.loglog(eps, rat_2, "-o", color=C_BLUE, ms=4.3, label=rf"$\ell=4,\ t_f=0.02$ ($p = {fits['coupled_k4_T002']['ratio_fit']['slope']:.4f}$)")
+    ax.loglog(eps_8, rat_8, "-s", color=C_VERM, ms=4.3, label=rf"$\ell=4,\ t_f=0.08$ ($p = {fits['coupled_k4_T008']['ratio_fit']['slope']:.4f}$)")
+    ax.loglog(eps_pv, rat_pv, "--^", color=C_AMBER, ms=4.0, mfc="white", label=rf"Pure $\delta v$, $t_f=0.02$ ($p = {fits['pure_v_k4_T002']['ratio_fit']['slope']:.4f}$)")
+    ax.loglog(eps_k8, rat_k8, "-.v", color=C_PURP, ms=4.0, mfc="white", label=rf"$\ell=8,\ t_f=0.02$ ($p = {fits['coupled_k8_T002']['ratio_fit']['slope']:.4f}$)")
     ax.axhline(1.0, color=C_DARK, ls=":", lw=1.0, label=r"Crossover $E_{at}^{(y)} = E_{at}^{(x)}$")
     e_g2 = np.array([1e-7, 1e-2])
     ax.loglog(e_g2, rat_8[int(np.argmin(np.abs(eps_8 - 1e-4)))] * (e_g2 / 1e-4) ** 2 * 4.0, "--", color=C_DARK, lw=0.9, alpha=0.75)
@@ -626,18 +626,18 @@ def plot_asymptotic_scaling(all_rows: list[dict[str, object]], fits: dict[str, o
 
     # Panel (d): Transition to finite-amplitude y-face dominance (linear y-share %) bridging to Case 8 (79.7%)
     ax = axes[1, 1]
-    ax.semilogx(eps, yshare_2, "-o", color=C_BLUE, lw=1.6, ms=4.5, label=r"$k=4$, coupled ($T=0.02$)")
-    ax.semilogx(eps_8, yshare_8, "-s", color=C_VERM, lw=1.7, ms=4.6, label=r"$k=4$, coupled ($T=0.08$, Case-8 $T$)")
-    ax.semilogx(eps_k8, np.array([float(r["y_share_pct"]) for r in k8_t02]), "-.v", color=C_PURP, ms=4.2, mfc="white", label=r"$k=8$, coupled ($T=0.02$)")
+    ax.semilogx(eps, yshare_2, "-o", color=C_BLUE, lw=1.6, ms=4.5, label=r"$\ell=4$, coupled ($t_f=0.02$)")
+    ax.semilogx(eps_8, yshare_8, "-s", color=C_VERM, lw=1.7, ms=4.6, label=r"$\ell=4$, coupled ($t_f=0.08$, MCS-6 $t_f$)")
+    ax.semilogx(eps_k8, np.array([float(r["y_share_pct"]) for r in k8_t02]), "-.v", color=C_PURP, ms=4.2, mfc="white", label=r"$\ell=8$, coupled ($t_f=0.02$)")
     ax.axhline(50.0, color=C_GRAY, ls=":", lw=0.9)
-    ax.axhline(79.66, color=C_TEAL, ls="--", lw=1.3, label=r"Case 8 $D_u$ finite-amp. share ($79.7\%$)")
+    ax.axhline(79.66, color=C_TEAL, ls="--", lw=1.3, label=r"MCS-6 $D_u$ finite-amp. share ($79.7\%$)")
     ax.set_xlim(1e-5, 3e-1)
     ax.set_ylim(-3.0, 92.0)
     ax.set_xlabel(r"Transverse perturbation amplitude $\varepsilon$")
     ax.set_ylabel(r"Transverse $y$-face share $E_{at}^{(y)} / E_{at}$ (%)")
     ax.set_title(r"$\mathbf{(d)}$  Asymptotic silence to finite-amplitude $y$-face dominance", loc="left", pad=6)
     ax.grid(True, which="major", alpha=0.25, ls="--")
-    ax.legend(frameon=False, loc="upper left", fontsize=6.7)
+    leg_d = ax.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", loc="upper left", fontsize=6.7)
 
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     png_path = FIG_DIR / "fig_wp7a_directional_asymptotic_scaling.png"
@@ -776,4 +776,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot-only" in sys.argv:
+        csv_path = OUT_DIR / "directional_asymptotic_scaling.csv"
+        json_path = OUT_DIR / "directional_asymptotic_scaling_summary.json"
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            _rows = list(csv.DictReader(f))
+        _fits = json.loads(json_path.read_text(encoding="utf-8"))["fits"]
+        plot_asymptotic_scaling(_rows, _fits)
+    else:
+        main()

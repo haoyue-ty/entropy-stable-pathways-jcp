@@ -218,7 +218,7 @@ def plot_interaction_figure(
     # Panel (a): Decomposition into x-only, y-only, linear sum vs actual both, and nonlinear interaction I (pp)
     ax = axes[0, 0]
     m_keys = ["E_k4", "E_k8", "E_HF", "front_rms"]
-    m_lbls = [r"$E_{k=4}$", r"$E_{k=8}$", r"$E_{\mathrm{HF}}$", "Front\nRMS"]
+    m_lbls = [r"$E_{\ell=4}$", r"$E_{\ell=8}$", r"$E_{\mathrm{HF}}$", "Front\nRMS"]
     x = np.arange(len(m_keys))
     w = 0.34
     i_1x = [float(row_map[("1x", m)]["I_pp"]) for m in m_keys]
@@ -253,8 +253,8 @@ def plot_interaction_figure(
     groups = [
         ("1x", "E_HF", r"$E_{\mathrm{HF}}$" + "\n(1×)"),
         ("3x", "E_HF", r"$E_{\mathrm{HF}}$" + "\n(3×)"),
-        ("1x", "E_k4", r"$E_{k=4}$" + "\n(1×)"),
-        ("3x", "E_k4", r"$E_{k=4}$" + "\n(3×)"),
+        ("1x", "E_k4", r"$E_{\ell=4}$" + "\n(1×)"),
+        ("3x", "E_k4", r"$E_{\ell=4}$" + "\n(3×)"),
     ]
     xg = np.arange(len(groups))
     wb = 0.20
@@ -297,14 +297,14 @@ def plot_interaction_figure(
     i3_rms = float(ts_inter["3x"]["front_rms_I_pp_term"][-1])
     ax.plot(t, ts_inter["1x"]["E_HF_I_pp_term"], "-", color=C_BLUE, lw=1.7, label=rf"$I_{{\mathrm{{HF}}}}(t)$ ($1\times$: ${i1_hf:+.2f}$ pp)")
     ax.plot(t, ts_inter["3x"]["E_HF_I_pp_term"], "-", color=C_VERM, lw=1.8, label=rf"$I_{{\mathrm{{HF}}}}(t)$ ($3\times$: ${i3_hf:+.2f}$ pp)")
-    ax.plot(t, ts_inter["3x"]["E_k8_I_pp_term"], "--", color=C_AMBER, lw=1.4, label=rf"$I_{{k=8}}(t)$ ($3\times$: ${i3_k8:+.2f}$ pp)")
+    ax.plot(t, ts_inter["3x"]["E_k8_I_pp_term"], "--", color=C_AMBER, lw=1.4, label=rf"$I_{{\ell=8}}(t)$ ($3\times$: ${i3_k8:+.2f}$ pp)")
     ax.plot(t, ts_inter["1x"]["front_rms_I_pp_term"], ":", color=C_TEAL, lw=1.5, label=rf"$I_{{\mathrm{{RMS}}}}(t)$ ($1\times$: ${i1_rms:+.2f}$ pp)")
     ax.plot(t, ts_inter["3x"]["front_rms_I_pp_term"], "-.", color=C_PURP, lw=1.5, label=rf"$I_{{\mathrm{{RMS}}}}(t)$ ($3\times$: ${i3_rms:+.2f}$ pp)")
     ax.set_xlim(0.0, 0.08)
     ax.set_ylim(-20.5, 4.5)
     ax.set_xlabel(r"Time $t$")
-    ax.set_ylabel(r"Normalized interaction $I_Q(t) / Q_{B_u}(T)$ (pp)")
-    ax.set_title(r"$\mathbf{(c)}$  Temporal growth of high-$k$ & RMS coupling", loc="left", pad=6)
+    ax.set_ylabel(r"Normalized interaction $I_Q(t) / Q_{B_u}(t_f)$ (pp)")
+    ax.set_title(r"$\mathbf{(c)}$  Temporal growth of high-$\ell$ & RMS coupling", loc="left", pad=6)
     ax.grid(True, alpha=0.25, ls="--")
     ax.legend(frameon=False, loc="lower left", fontsize=6.7)
 
@@ -318,8 +318,8 @@ def plot_interaction_figure(
     m = t > 0.002
     ex_mod_3x = 100.0 * ts_inter["3x"]["dE_at_x_in_both"][m] / np.maximum(ts_inter["3x"]["E_at_x_dx_abs"][m], 1e-30)
     ey_mod_3x = 100.0 * ts_inter["3x"]["dE_at_y_in_both"][m] / np.maximum(ts_inter["3x"]["E_at_y_dy_abs"][m], 1e-30)
-    ax.plot(t, i_k4_1x_inst, "-", color=C_BLUE, lw=1.6, label=rf"$I_{{k=4}}(t)/E_{{k=4,B_u}}(t)$ ($1\times$: ${i1_k4:+.2f}$ pp)")
-    ax.plot(t, i_k4_3x_inst, "-", color=C_VERM, lw=1.8, label=rf"$I_{{k=4}}(t)/E_{{k=4,B_u}}(t)$ ($3\times$: ${i3_k4:+.2f}$ pp)")
+    ax.plot(t, i_k4_1x_inst, "-", color=C_BLUE, lw=1.6, label=rf"$I_{{\ell=4}}(t)/E_{{\ell=4,B_u}}(t)$ ($1\times$: ${i1_k4:+.2f}$ pp)")
+    ax.plot(t, i_k4_3x_inst, "-", color=C_VERM, lw=1.8, label=rf"$I_{{\ell=4}}(t)/E_{{\ell=4,B_u}}(t)$ ($3\times$: ${i3_k4:+.2f}$ pp)")
     ax.plot(t[m], ex_mod_3x, "--", color=C_TEAL, lw=1.4, label=rf"$\delta E_{{at,x}}^{{\mathrm{{both}}}}$ ($3\times$: ${ex_mod_3x[-1]:+.1f}\%$)")
     ax.plot(t[m], ey_mod_3x, ":", color=C_AMBER, lw=1.6, label=rf"$\delta E_{{at,y}}^{{\mathrm{{both}}}}$ ($3\times$: ${ey_mod_3x[-1]:+.1f}\%$)")
     ax.set_xlim(0.0, 0.08)
