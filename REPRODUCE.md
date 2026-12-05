@@ -39,13 +39,13 @@ python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim1_external_basel
 ### Dimension 2 — Isolated Slip Line (`M_s = 0.5, 3, 6`) & McNally (2012) 2D Kelvin–Helmholtz (`128^2`, `256^2`)
 
 ```bash
-python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim2_shear_kh.py
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim2_shear_and_kh.py
 ```
 
 ### Dimension 3 — 2D Unstructured Delaunay Triangular Mesh (`13,760` tris) & 3D Exact-GCL Hexahedral Quirk (`200x12x12`)
 
 ```bash
-python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim3_unstructured_3d.py
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim3_unstructured_and_3d.py
 ```
 
 ### Dimension 4 — Shock-Gated `TeCNO-2-SG`, Mach-5.09 `90 deg` Shock Diffraction, Relaxation `RRK3`, and Extended Non-Normal Spectra
