@@ -53,6 +53,9 @@ def test_wp9_csv_datasets_present_and_complete() -> None:
         WP9_OUT / "dim4_tecno2sg_diff_rrk_spec" / "part4b_shock_diffraction.csv",
         WP9_OUT / "dim4_tecno2sg_diff_rrk_spec" / "part4c_relaxation_rk3.csv",
         WP9_OUT / "dim4_tecno2sg_diff_rrk_spec" / "part4d_nonnormal_spectra_ext.csv",
+        WP9_OUT / "dim5_shuosher_sensitivity" / "part5a_shuosher.csv",
+        WP9_OUT / "dim5_shuosher_sensitivity" / "part5b_alpha_sg_sensitivity.csv",
+        WP9_OUT / "dim5_shuosher_sensitivity" / "part5c_tecno2sg_qaa2_timing.csv",
     ]
     for path in expected_files:
         assert path.exists(), f"Missing committed CSV: {path}"
@@ -70,3 +73,16 @@ def test_wp9_csv_datasets_present_and_complete() -> None:
     timing_rows = _read_csv(WP9_OUT / "dim1_external_baselines" / "part1e_timings.csv")
     schemes = {r["scheme"] for r in timing_rows}
     assert {"HLLEMCC", "HLLC", "HLLC-TAV", "SLAU2", "AUSM+-up", "ES-Ac", "ES-Ac(qaa2)", "TeCNO-2", "TeCNO-2-SG"} <= schemes
+
+    shu_rows = _read_csv(WP9_OUT / "dim5_shuosher_sensitivity" / "part5a_shuosher.csv")
+    sg_shu = next(r for r in shu_rows if r["scheme"] == "TeCNO-2-SG(minmod)")
+    assert float(sg_shu["wave_amp_retention"]) > 0.75
+    assert float(sg_shu["theta_shock_max"]) > 0.80
+    assert float(sg_shu["theta_wave_mean"]) < 0.01
+    assert float(sg_shu["max_pi_at"]) == 0.0
+    assert int(sg_shu["neg_faces"]) == 0
+
+    qaa2_rows = _read_csv(WP9_OUT / "dim5_shuosher_sensitivity" / "part5c_tecno2sg_qaa2_timing.csv")
+    sg_qaa2 = next(r for r in qaa2_rows if r["scheme"] == "TeCNO-2-SG(qaa2)")
+    assert float(sg_qaa2["max_zero_rej_cfl"]) == pytest.approx(0.45, abs=1e-6)
+    assert int(sg_qaa2["mcs6_steps"]) == 197

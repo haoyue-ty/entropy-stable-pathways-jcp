@@ -51,7 +51,17 @@ python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim3_unstructured_3
 ### Dimension 4 — Shock-Gated `TeCNO-2-SG`, Mach-5.09 `90 deg` Shock Diffraction, Relaxation `RRK3`, and Extended Non-Normal Spectra
 
 ```bash
-python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim4_tecno2sg_diff_rrk_spec.py
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim4_tecno2sg_diffraction_rrk_spectra.py
+```
+
+### Dimension 5 — 1D Shu–Osher Shock–Entropy Wave, `alpha_SG` Sensitivity Sweep, and `TeCNO-2-SG (q_aa = 2.0)` Timings
+
+```bash
+# Full Dimension 5 suite (~2 minutes)
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_shuosher_and_sensitivity.py
+
+# Single-core co-timed TeCNO-2-SG (q_aa = 2.0) timing check only (~15 seconds)
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_shuosher_and_sensitivity.py --only-5c
 ```
 
 > **Runtime note:** The `960x240` second-order `TeCNO-2-SG(Du3x)` DMR run in Dimension 4 takes ~100 minutes on a single core (`9,177` steps to `t_f = 0.2`); its quantitative results are already committed in `experiments/jcp_revision_v2/wp9_jcp_strengthening/outputs/dim4_tecno2sg_diff_rrk_spec/part4a_tecno2sg_dmr.csv`.
