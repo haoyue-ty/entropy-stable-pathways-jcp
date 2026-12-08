@@ -1,11 +1,11 @@
-# Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations
+# A Decoupled Entropy-Stable Dissipation Operator for Multidimensional Compressible Euler Flows
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
 
 Official reproducibility repository for the manuscript:
 
-> **Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations: Operator Construction, Non-Normal Dynamics, and Strong-Shock Validation**
+> **A Decoupled Entropy-Stable Dissipation Operator for Multidimensional Compressible Euler Flows**
 
 This repository contains the frozen finite-volume Euler solver (`solver/`), all numerical experiment drivers and figure-generation scripts across Work Packages WP2–WP5 and WP7–WP9 (`experiments/jcp_revision_v2/`), the complete quantitative CSV/JSON tables reported in the manuscript and Supplementary Material, and automated verification tests (`tests/` and `solver/tests/`).
 

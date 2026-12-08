@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark data in your research, please cite the accompanying manuscript."
-title: "Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations: Operator Construction, Non-Normal Dynamics, and Strong-Shock Validation"
+title: "A Decoupled Entropy-Stable Dissipation Operator for Multidimensional Compressible Euler Flows"
 type: software
 authors:
   - family-names: "Tang"

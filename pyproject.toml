@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "entropy-stable-pathways-jcp"
 version = "1.0.0"
-description = "Reproducibility code and benchmark data for Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations."
+description = "Reproducibility code and benchmark data for A Decoupled Entropy-Stable Dissipation Operator for Multidimensional Compressible Euler Flows."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
