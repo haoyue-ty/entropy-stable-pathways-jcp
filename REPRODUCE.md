@@ -23,7 +23,7 @@ pytest solver/tests -q
 
 ---
 
-## 1. WP9 JCP Strengthening Suites (Tables 2–10 & Figs. 10–12)
+## 1. WP9 JCP Strengthening Suites (Tables 1–8 & Figs. 8–11)
 
 ### Dimension 1 — Modern External Baselines (`HLLC`, `HLLC-TAV` S2/S3, `SLAU2`, `AUSM+-up`, `TAV-Ac`, `M=10` `HF8`, Single-Core Timings)
 
@@ -54,14 +54,17 @@ python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim3_unstructured_a
 python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim4_tecno2sg_diffraction_rrk_spectra.py
 ```
 
-### Dimension 5 — 1D Shu–Osher Shock–Entropy Wave, `alpha_SG` Sensitivity Sweep, and `TeCNO-2-SG (q_aa = 2.0)` Timings
+### Dimension 5 — 1D Shu–Osher Shock–Entropy Wave, `alpha_SG` Sensitivity Sweep, `TeCNO-2-SG (q_aa = 2.0)` Timings, and Background-Kernel `(beta_a, C_tc)` Sensitivity
 
 ```bash
-# Full Dimension 5 suite (~2 minutes)
+# Full Dimension 5a–5c suite (~2 minutes)
 python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_shuosher_and_sensitivity.py
 
 # Single-core co-timed TeCNO-2-SG (q_aa = 2.0) timing check only (~15 seconds)
 python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_shuosher_and_sensitivity.py --only-5c
+
+# Dimension 5d: Background-kernel (beta_a, C_tc) one-factor sensitivity (~2.5 minutes; generates part5d_bg_kernel_sensitivity.csv, SM Table S24d)
+python experiments/jcp_revision_v2/wp9_jcp_strengthening/run_dim5_bg_kernel_sensitivity.py
 ```
 
 > **Runtime note:** The `960x240` second-order `TeCNO-2-SG(Du3x)` DMR run in Dimension 4 takes ~100 minutes on a single core (`9,177` steps to `t_f = 0.2`); its quantitative results are already committed in `experiments/jcp_revision_v2/wp9_jcp_strengthening/outputs/dim4_tecno2sg_diff_rrk_spec/part4a_tecno2sg_dmr.csv`.
@@ -84,10 +87,10 @@ python experiments/jcp_revision_v2/wp9_jcp_strengthening/plot_fig10_unified.py
 
 ---
 
-## 2. Core Work Packages WP2–WP5, WP7–WP8 (Main Figs. 1–9, 13 & Tables 1–6, 10)
+## 2. Core Work Packages WP2–WP5, WP7–WP8 (Main Figs. 1–7, 11 & Tables 1–5, 8)
 
 ```bash
-# WP2: Matched-budget MCS-6 & smooth-vortex identifiability (Sec. 3.2, Table 2)
+# WP2: Matched-budget MCS-6 & smooth-vortex identifiability (Sec. 3.2, Table 1)
 python experiments/jcp_revision_v2/wp2_matched_total_budget/run_wp2_matched_budget.py
 python experiments/jcp_revision_v2/wp2_matched_total_budget/run_wp2_add_tav_ac.py
 
@@ -96,11 +99,11 @@ python experiments/jcp_revision_v2/wp3_multidim_robustness/wp3a_quirk/run_wp3a_q
 python experiments/jcp_revision_v2/wp3_multidim_robustness/wp3b_high_mach_dmr/run_wp3b_high_mach_and_dmr.py
 python experiments/jcp_revision_v2/wp3_multidim_robustness/wp3c_curved_cylinder/run_wp3c_curved_cylinder.py
 
-# WP4: MUSCL-MC entropy defect & simultaneous congruence diagonalization TeCNO-2 (Sec. 3.3, Table 3)
+# WP4: MUSCL-MC entropy defect & simultaneous congruence diagonalization TeCNO-2 (Sec. 3.3, Table 2)
 python experiments/jcp_revision_v2/wp4_muscl_es_boundary/run_wp4_muscl_and_tecno2.py
 
 # WP5: Non-normal Fourier–Jacobian linearized shock dynamics & directional ablations (Sec. 4)
-python experiments/jcp_revision_v2/wp5_fourier_dynamics/run_wp5_fourier_analysis.py
+python experiments/jcp_revision_v2/wp5_fourier_dynamics/run_wp5_nonnormal_and_growth.py
 python experiments/jcp_revision_v2/wp5_fourier_dynamics/run_wp5_directional_ablation.py
 
 # WP7: Five-decade O(eps^2)/O(eps^4) scaling & primary single-core cost (Sec. 4.4, 5.7)
@@ -108,20 +111,21 @@ python experiments/jcp_revision_v2/wp7_advisor_revision/run_wp7_directional_asym
 python experiments/jcp_revision_v2/wp7_advisor_revision/run_wp7_computational_cost.py
 
 # WP8: q_aa Pareto frontier, Galilean reference-frame test, and M=20 Grad-Centroid forensics (Sec. 5.2, 5.7)
-python experiments/jcp_revision_v2/wp8_v6_review_revision/run_wp8_qaa_pareto_and_galilean.py
-python experiments/jcp_revision_v2/wp8_v6_review_revision/run_wp8_m20_front_extraction_forensics.py
+python experiments/jcp_revision_v2/wp8_v6_review_revision/run_wp8_3_efficiency_qaa_and_frame.py
+python experiments/jcp_revision_v2/wp8_v6_review_revision/run_wp8_2_m20_front_extraction.py
 ```
 
 ---
 
 ## 3. Committed Quantitative Data Inventory
 
-All CSV/JSON files backing the manuscript tables and Supplementary Material Tables S1–S24 are archived directly under `experiments/jcp_revision_v2/*/outputs/`, including:
+All CSV/JSON files backing the manuscript tables and Supplementary Material Tables S0–S24d are archived directly under `experiments/jcp_revision_v2/*/outputs/`, including:
 
 - `wp9_jcp_strengthening/outputs/dim1_external_baselines/part1{a,b,c,d,e}_*.csv`
 - `wp9_jcp_strengthening/outputs/dim2_shear_kh/part2{a,b}_*.csv`
 - `wp9_jcp_strengthening/outputs/dim3_unstructured_3d/part3{a,b}_*.csv`
 - `wp9_jcp_strengthening/outputs/dim4_tecno2sg_diff_rrk_spec/part4{a,b,c,d}_*.csv`
+- `wp9_jcp_strengthening/outputs/dim5_shuosher_sensitivity/part5{a,b,c,d}_*.csv`
 - `wp9_jcp_strengthening/outputs/unified_single_core_timings.{csv,json}`, `wp9_jcp_strengthening/outputs/part4a_tecno2sg_vortex_vector_l2.csv`
 - `wp8_v6_review_revision/outputs/*.csv`
 - `wp7_advisor_revision/outputs/*.csv`

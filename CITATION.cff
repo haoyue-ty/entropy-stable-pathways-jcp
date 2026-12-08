@@ -3,11 +3,22 @@ message: "If you use this software or benchmark data in your research, please ci
 title: "Identifiable Entropy-Stable Dissipation Pathways for Multidimensional Compressible Euler Equations: Operator Construction, Non-Normal Dynamics, and Strong-Shock Validation"
 type: software
 authors:
-  - alias: "haoyue-ty"
+  - family-names: "Tang"
+    given-names: "Yue"
+    email: "haoyue@mails.swust.edu.cn"
+    affiliation: "School of Computer Science and Technology, Southwest University of Science and Technology"
+  - family-names: "Long"
+    given-names: "Yin"
+    email: "yinnuoloong@163.com"
+    affiliation: "School of Computer Science and Technology, Southwest University of Science and Technology"
+  - family-names: "Chen"
+    given-names: "Weiyang"
+    email: "chenweiyang_swust@163.com"
+    affiliation: "School of Computer Science and Technology, Southwest University of Science and Technology"
 repository-code: "https://github.com/haoyue-ty/entropy-stable-pathways-jcp"
 license: MIT
 version: "1.0.0"
-date-released: "2026-12-05"
+date-released: "2026-12-08"
 keywords:
   - entropy-stable finite volume schemes
   - compressible Euler equations
