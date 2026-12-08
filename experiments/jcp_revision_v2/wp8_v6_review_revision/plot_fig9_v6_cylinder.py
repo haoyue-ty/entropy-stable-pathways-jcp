@@ -300,7 +300,7 @@ def plot_fig9_v6() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DIR / "fig9_v6_jcp_preview.png", dpi=600)
-    fig.savefig(OUT_DIR / "fig9_v6_jcp_preview.pdf")
+    fig.savefig(OUT_DIR / "fig9_v6_jcp_preview.pdf", dpi=600)
     plt.close(fig)
     print("[PLOT] Regenerated fig9_v6_jcp_preview.{png,pdf}", flush=True)
 

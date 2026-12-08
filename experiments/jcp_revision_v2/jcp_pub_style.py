@@ -158,7 +158,7 @@ def save_pub_figure(
     png_path = out_dir / f"{stem}.png"
     pdf_path = out_dir / f"{stem}.pdf"
     fig.savefig(png_path, dpi=dpi)
-    fig.savefig(pdf_path)
+    fig.savefig(pdf_path, dpi=dpi)
     if close:
         plt.close(fig)
     print(f"[JCP-FIG] Saved {png_path.name} ({dpi} dpi) & {pdf_path.name}", flush=True)
